@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://bc6xop5fyhx1u"]
+
+[ext_resource type="Texture2D" uid="uid://c7vp3h5yfp2vo" path="res://graphics/ui/key_gold.png" id="1_x0kda"]
+
+[node name="Y" type="TextureRect"]
+texture = ExtResource("1_x0kda")
+expand_mode = 3

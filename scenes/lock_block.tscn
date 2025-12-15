@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://ccgd86vak7lwf"]
+
+[ext_resource type="Texture2D" uid="uid://kw2l7035wwmn" path="res://graphics/tiles/lock_block.png" id="1_3awjq"]
+[ext_resource type="Script" path="res://scenes/lock_block.gd" id="1_pcshq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wpdwu"]
+size = Vector2(24, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aroh3"]
+size = Vector2(26, 26)
+
+[node name="LockBlock" type="StaticBody2D"]
+script = ExtResource("1_pcshq")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("1_3awjq")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_wpdwu")
+
+[node name="UnlockRange" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="UnlockCollision" type="CollisionShape2D" parent="UnlockRange"]
+shape = SubResource("RectangleShape2D_aroh3")
+
+[node name="ActivateTimer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="body_entered" from="UnlockRange" to="." method="_on_unlock_range_body_entered"]
+[connection signal="timeout" from="ActivateTimer" to="." method="_on_activate_timer_timeout"]

@@ -1,0 +1,153 @@
+[gd_scene load_steps=10 format=3 uid="uid://d2rp7k5jb82af"]
+
+[ext_resource type="Texture2D" uid="uid://bcochve5mq1r4" path="res://graphics/ui/window.png" id="1_0y8cn"]
+[ext_resource type="Script" uid="uid://1sn4565n3icq" path="res://main.gd" id="1_c4kwd"]
+[ext_resource type="Texture2D" uid="uid://dwqmw1n3joi8b" path="res://graphics/victory_screen.png" id="2_mxirj"]
+[ext_resource type="Texture2D" uid="uid://6j8vfnytujwg" path="res://graphics/game_over.png" id="3_qupvq"]
+[ext_resource type="Script" uid="uid://be5gvyh7sjyap" path="res://UI.gd" id="7_2pntl"]
+[ext_resource type="Texture2D" uid="uid://cmw0bua3ia6y0" path="res://graphics/ui/key.png" id="10_gosv3"]
+[ext_resource type="Texture2D" uid="uid://cwsv6b2jr1x60" path="res://graphics/ui/hit_point_full.png" id="10_iuxje"]
+[ext_resource type="Texture2D" uid="uid://bwahxfu5f28oh" path="res://graphics/ui/hit_point_empty.png" id="11_2jy4k"]
+[ext_resource type="Script" uid="uid://ow660uoxfi6y" path="res://music.gd" id="11_bk0ia"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_c4kwd")
+debug = true
+metadata/_edit_horizontal_guides_ = [180.0]
+metadata/_edit_vertical_guides_ = [240.0]
+
+[node name="VictoryScreen" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(240, 135)
+texture = ExtResource("2_mxirj")
+
+[node name="GameOverScreen" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(240, 135)
+texture = ExtResource("3_qupvq")
+
+[node name="UI" type="Sprite2D" parent="."]
+top_level = true
+texture = ExtResource("1_0y8cn")
+centered = false
+script = ExtResource("7_2pntl")
+
+[node name="HealthBar" type="Node2D" parent="UI"]
+position = Vector2(30, 28)
+
+[node name="Empty" type="Node2D" parent="UI/HealthBar"]
+
+[node name="E0" type="Sprite2D" parent="UI/HealthBar/Empty"]
+position = Vector2(-16, -16)
+texture = ExtResource("11_2jy4k")
+centered = false
+
+[node name="E1" type="Sprite2D" parent="UI/HealthBar/Empty"]
+position = Vector2(-16, 16)
+texture = ExtResource("11_2jy4k")
+centered = false
+
+[node name="E2" type="Sprite2D" parent="UI/HealthBar/Empty"]
+position = Vector2(-16, 48)
+texture = ExtResource("11_2jy4k")
+centered = false
+
+[node name="E3" type="Sprite2D" parent="UI/HealthBar/Empty"]
+position = Vector2(-16, 80)
+texture = ExtResource("11_2jy4k")
+centered = false
+
+[node name="E4" type="Sprite2D" parent="UI/HealthBar/Empty"]
+position = Vector2(-16, 112)
+texture = ExtResource("11_2jy4k")
+centered = false
+
+[node name="E5" type="Sprite2D" parent="UI/HealthBar/Empty"]
+position = Vector2(-16, 144)
+texture = ExtResource("11_2jy4k")
+centered = false
+
+[node name="E6" type="Sprite2D" parent="UI/HealthBar/Empty"]
+position = Vector2(-16, 176)
+texture = ExtResource("11_2jy4k")
+centered = false
+
+[node name="Full" type="Node2D" parent="UI/HealthBar"]
+
+[node name="F0" type="Sprite2D" parent="UI/HealthBar/Full"]
+position = Vector2(-16, -16)
+texture = ExtResource("10_iuxje")
+centered = false
+
+[node name="F1" type="Sprite2D" parent="UI/HealthBar/Full"]
+position = Vector2(-16, 16)
+texture = ExtResource("10_iuxje")
+centered = false
+
+[node name="F2" type="Sprite2D" parent="UI/HealthBar/Full"]
+position = Vector2(-16, 48)
+texture = ExtResource("10_iuxje")
+centered = false
+
+[node name="F3" type="Sprite2D" parent="UI/HealthBar/Full"]
+position = Vector2(-16, 80)
+texture = ExtResource("10_iuxje")
+centered = false
+
+[node name="F4" type="Sprite2D" parent="UI/HealthBar/Full"]
+position = Vector2(-16, 112)
+texture = ExtResource("10_iuxje")
+centered = false
+
+[node name="F5" type="Sprite2D" parent="UI/HealthBar/Full"]
+position = Vector2(-16, 144)
+texture = ExtResource("10_iuxje")
+centered = false
+
+[node name="F6" type="Sprite2D" parent="UI/HealthBar/Full"]
+position = Vector2(-16, 176)
+texture = ExtResource("10_iuxje")
+centered = false
+
+[node name="Keys" type="Node2D" parent="UI"]
+position = Vector2(12, 253)
+
+[node name="K0" type="Sprite2D" parent="UI/Keys"]
+texture = ExtResource("10_gosv3")
+
+[node name="K1" type="Sprite2D" parent="UI/Keys"]
+position = Vector2(9, 0)
+texture = ExtResource("10_gosv3")
+
+[node name="K2" type="Sprite2D" parent="UI/Keys"]
+position = Vector2(18, 0)
+texture = ExtResource("10_gosv3")
+
+[node name="K3" type="Sprite2D" parent="UI/Keys"]
+position = Vector2(27, 0)
+texture = ExtResource("10_gosv3")
+
+[node name="K4" type="Sprite2D" parent="UI/Keys"]
+position = Vector2(36, 0)
+texture = ExtResource("10_gosv3")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+script = ExtResource("11_bk0ia")
+
+[node name="HitPointFull" type="Sprite2D" parent="."]
+position = Vector2(30, 37)
+texture = ExtResource("10_iuxje")
+
+[node name="GameOverScreenTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="GameOverWaitTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="UnlockSFX" type="AudioStreamPlayer" parent="."]
+
+[connection signal="timeout" from="GameOverScreenTimer" to="." method="_on_game_over_screen_timer_timeout"]
+[connection signal="timeout" from="GameOverWaitTimer" to="." method="_on_game_over_wait_timer_timeout"]

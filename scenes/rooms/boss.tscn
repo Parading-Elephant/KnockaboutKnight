@@ -1,0 +1,307 @@
+[gd_scene load_steps=9 format=3 uid="uid://d2p2k23gi2oqf"]
+
+[ext_resource type="PackedScene" uid="uid://x4elx8dwi67p" path="res://scenes/room.tscn" id="1_ybto4"]
+[ext_resource type="PackedScene" uid="uid://csq56kvbq4fb8" path="res://scenes/sinking_block.tscn" id="3_kbh77"]
+[ext_resource type="PackedScene" uid="uid://dwrhxas0fwg60" path="res://scenes/moving_block.tscn" id="4_bngpv"]
+[ext_resource type="Script" uid="uid://u8i2glvtk7y4" path="res://scenes/rooms/MovingBlockPath.gd" id="4_fm8kt"]
+[ext_resource type="PackedScene" uid="uid://yquxoyh6cfy8" path="res://scenes/enemies/white_knight.tscn" id="6_js0vo"]
+[ext_resource type="AudioStream" uid="uid://dhg3aexci1vcs" path="res://sound/8bit-SFX-Library/Collide/hit-2.wav" id="6_mko0m"]
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_ebdgo"]
+a = Vector2(132, 0)
+b = Vector2(-131, 0)
+
+[sub_resource type="Curve2D" id="Curve2D_jewhx"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 287, 0, 0, 0, 0, 0, 287, 192, 0, 0, 0, 0, 0, 192, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="BossRoom" instance=ExtResource("1_ybto4")]
+no_save = true
+is_boss_room = true
+bgm_id = "silence"
+metadata/_edit_vertical_guides_ = [180.0, 180.0]
+
+[node name="Tiles" parent="." index="0"]
+layer_0/tile_data = PackedInt32Array(3, 393217, 7, 4, 393217, 7, 5, 393217, 7, 6, 393217, 7, 7, 393217, 7, 8, 393217, 7, 9, 393217, 7, 10, 393217, 7, 11, 393217, 7, 12, 393217, 7, 13, 393217, 7, 14, 393217, 7, 15, 131073, 0, 65551, 131073, 0, 131087, 131073, 0, 131086, 393217, 7, 131085, 393217, 7, 131084, 524289, 5, 131083, 524289, 5, 196619, 524289, 5, 65539, 393217, 7, 131075, 524289, 5, 196611, 524289, 5, 262147, 524289, 5, 327683, 524289, 5, 393219, 524289, 5, 458755, 524289, 5, 524291, 524289, 5, 589827, 393217, 7, 655363, 393217, 7, 720899, 131073, 0, 65540, 393217, 7, 131076, 524289, 5, 196612, 524289, 5, 262148, 524289, 5, 327684, 524289, 5, 393220, 524289, 5, 458756, 524289, 5, 524292, 524289, 5, 589828, 393217, 7, 655364, 393217, 7, 720900, 131073, 0, 65541, 393217, 7, 131077, 524289, 5, 196613, 524289, 5, 262149, 524289, 5, 327685, 524289, 5, 393221, 524289, 5, 458757, 524289, 5, 524293, 524289, 5, 589829, 393217, 7, 655365, 393217, 7, 720901, 131073, 0, 65542, 393217, 7, 131078, 524289, 5, 196614, 524289, 5, 262150, 524289, 5, 327686, 524289, 5, 393222, 524289, 5, 458758, 524289, 5, 524294, 524289, 5, 589830, 458753, 5, 655366, 458753, 5, 720902, 131073, 0, 65543, 393217, 7, 131079, 524289, 5, 196615, 524289, 5, 262151, 524289, 5, 327687, 524289, 5, 393223, 524289, 5, 458759, 524289, 5, 524295, 524289, 5, 589831, 524289, 5, 655367, 524289, 5, 720903, 131073, 0, 65544, 393217, 7, 131080, 524289, 5, 196616, 524289, 5, 262152, 524289, 5, 327688, 524289, 5, 393224, 524289, 5, 458760, 524289, 5, 524296, 524289, 5, 589832, 589825, 5, 655368, 589825, 5, 720904, 131073, 0, 65545, 393217, 7, 131081, 524289, 5, 196617, 524289, 5, 262153, 524289, 5, 327689, 524289, 5, 393225, 524289, 5, 458761, 524289, 5, 524297, 524289, 5, 589833, 393217, 7, 655369, 393217, 7, 720905, 131073, 0, 65546, 393217, 7, 131082, 524289, 5, 196618, 524289, 5, 262154, 524289, 5, 327690, 524289, 5, 393226, 524289, 5, 458762, 524289, 5, 524298, 524289, 5, 589834, 393217, 7, 655370, 393217, 7, 720906, 131073, 0, 65547, 393217, 7, 262155, 524289, 5, 327691, 524289, 5, 393227, 524289, 5, 458763, 524289, 5, 524299, 524289, 5, 589835, 393217, 7, 655371, 393217, 7, 720907, 131073, 0, 65548, 393217, 7, 196620, 524289, 5, 262156, 524289, 5, 327692, 524289, 5, 393228, 524289, 5, 458764, 524289, 5, 524300, 524289, 5, 589836, 393217, 7, 655372, 393217, 7, 720908, 131073, 0, 65549, 393217, 7, 196621, 393217, 7, 262157, 393217, 7, 327693, 393217, 7, 393229, 393217, 7, 458765, 393217, 7, 524301, 393217, 7, 589837, 393217, 7, 655373, 393217, 7, 720909, 131073, 0, 65550, 393217, 7, 196622, 393217, 7, 262158, 393217, 7, 327694, 393217, 7, 393230, 393217, 7, 458766, 393217, 7, 524302, 393217, 7, 589838, 393217, 7, 655374, 393217, 7, 720910, 131073, 0, 196623, 131073, 0, 262159, 131073, 0, 327695, 131073, 0, 393231, 131073, 0, 458767, 131073, 0, 524303, 131073, 0, 589839, 131073, 0, 655375, 131073, 0, 720911, 131073, 0, 65535, 131073, 0, 131071, 131073, 0, 196607, 131073, 0, 262143, 131073, 0, 327679, 131073, 0, 393215, 131073, 0, 458751, 131073, 0, 524287, 131073, 0, 589823, 131073, 0, 655359, 131073, 0, 720895, 131073, 0, 786431, 131073, 0, 0, 393217, 7, 65536, 393217, 7, 131072, 393217, 7, 196608, 393217, 7, 262144, 393217, 7, 327680, 393217, 7, 393216, 393217, 7, 458752, 393217, 7, 524288, 393217, 7, 589824, 393217, 7, 655360, 393217, 7, 720896, 131073, 0, 1, 393217, 7, 65537, 393217, 7, 131073, 393217, 7, 196609, 393217, 7, 262145, 393217, 7, 327681, 393217, 7, 393217, 393217, 7, 458753, 393217, 7, 524289, 393217, 7, 589825, 393217, 7, 655361, 393217, 7, 720897, 131073, 0, 2, 393217, 7, 65538, 393217, 7, 131074, 524289, 5, 196610, 524289, 5, 262146, 524289, 5, 327682, 524289, 5, 393218, 524289, 5, 458754, 524289, 5, 524290, 524289, 5, 589826, 393217, 7, 655362, 393217, 7, 720898, 131073, 0, -1, 131073, 0, -65536, 131073, 0, -65535, 131073, 0, -65534, 131073, 0, -65533, 131073, 0, -65532, 131073, 0, -65531, 131073, 0, -65530, 131073, 0, -65529, 131073, 0, -65528, 131073, 0, -65527, 131073, 0, -65526, 131073, 0, -65525, 131073, 0, -65524, 131073, 0, -65523, 131073, 0, -65522, 131073, 0, -65521, 131073, 0)
+
+[node name="Area2D" type="Area2D" parent="." index="2"]
+position = Vector2(180, 180)
+collision_layer = 0
+collision_mask = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" index="0"]
+shape = SubResource("SegmentShape2D_ebdgo")
+
+[node name="SinkingBlocks" type="Node2D" parent="." index="3"]
+metadata/_edit_lock_ = true
+
+[node name="SinkingBlock" parent="SinkingBlocks" index="0" instance=ExtResource("3_kbh77")]
+position = Vector2(60, 36)
+
+[node name="SinkingBlock2" parent="SinkingBlocks" index="1" instance=ExtResource("3_kbh77")]
+position = Vector2(84, 36)
+
+[node name="SinkingBlock3" parent="SinkingBlocks" index="2" instance=ExtResource("3_kbh77")]
+position = Vector2(108, 36)
+
+[node name="SinkingBlock4" parent="SinkingBlocks" index="3" instance=ExtResource("3_kbh77")]
+position = Vector2(132, 36)
+
+[node name="SinkingBlock5" parent="SinkingBlocks" index="4" instance=ExtResource("3_kbh77")]
+position = Vector2(156, 36)
+
+[node name="SinkingBlock6" parent="SinkingBlocks" index="5" instance=ExtResource("3_kbh77")]
+position = Vector2(180, 36)
+
+[node name="SinkingBlock7" parent="SinkingBlocks" index="6" instance=ExtResource("3_kbh77")]
+position = Vector2(204, 36)
+
+[node name="SinkingBlock8" parent="SinkingBlocks" index="7" instance=ExtResource("3_kbh77")]
+position = Vector2(228, 36)
+
+[node name="SinkingBlock9" parent="SinkingBlocks" index="8" instance=ExtResource("3_kbh77")]
+position = Vector2(252, 36)
+
+[node name="SinkingBlock10" parent="SinkingBlocks" index="9" instance=ExtResource("3_kbh77")]
+position = Vector2(276, 36)
+
+[node name="SinkingBlock11" parent="SinkingBlocks" index="10" instance=ExtResource("3_kbh77")]
+position = Vector2(300, 36)
+
+[node name="SinkingBlock16" parent="SinkingBlocks" index="11" instance=ExtResource("3_kbh77")]
+position = Vector2(324, 36)
+
+[node name="SinkingBlock12" parent="SinkingBlocks" index="12" instance=ExtResource("3_kbh77")]
+position = Vector2(60, 228)
+
+[node name="SinkingBlock13" parent="SinkingBlocks" index="13" instance=ExtResource("3_kbh77")]
+position = Vector2(84, 228)
+
+[node name="SinkingBlock14" parent="SinkingBlocks" index="14" instance=ExtResource("3_kbh77")]
+position = Vector2(108, 228)
+
+[node name="SinkingBlock15" parent="SinkingBlocks" index="15" instance=ExtResource("3_kbh77")]
+position = Vector2(132, 228)
+
+[node name="SinkingBlock19" parent="SinkingBlocks" index="16" instance=ExtResource("3_kbh77")]
+position = Vector2(228, 228)
+
+[node name="SinkingBlock20" parent="SinkingBlocks" index="17" instance=ExtResource("3_kbh77")]
+position = Vector2(252, 228)
+
+[node name="SinkingBlock21" parent="SinkingBlocks" index="18" instance=ExtResource("3_kbh77")]
+position = Vector2(276, 228)
+
+[node name="SinkingBlock22" parent="SinkingBlocks" index="19" instance=ExtResource("3_kbh77")]
+position = Vector2(300, 228)
+
+[node name="SinkingBlock23" parent="SinkingBlocks" index="20" instance=ExtResource("3_kbh77")]
+position = Vector2(324, 228)
+
+[node name="SinkingBlock24" parent="SinkingBlocks" index="21" instance=ExtResource("3_kbh77")]
+position = Vector2(324, 204)
+
+[node name="SinkingBlock25" parent="SinkingBlocks" index="22" instance=ExtResource("3_kbh77")]
+position = Vector2(324, 180)
+
+[node name="SinkingBlock26" parent="SinkingBlocks" index="23" instance=ExtResource("3_kbh77")]
+position = Vector2(324, 156)
+
+[node name="SinkingBlock27" parent="SinkingBlocks" index="24" instance=ExtResource("3_kbh77")]
+position = Vector2(324, 132)
+
+[node name="SinkingBlock28" parent="SinkingBlocks" index="25" instance=ExtResource("3_kbh77")]
+position = Vector2(324, 108)
+
+[node name="SinkingBlock29" parent="SinkingBlocks" index="26" instance=ExtResource("3_kbh77")]
+position = Vector2(324, 84)
+
+[node name="SinkingBlock30" parent="SinkingBlocks" index="27" instance=ExtResource("3_kbh77")]
+position = Vector2(324, 60)
+
+[node name="SinkingBlock17" parent="SinkingBlocks" index="28" instance=ExtResource("3_kbh77")]
+position = Vector2(36, 36)
+
+[node name="SinkingBlock31" parent="SinkingBlocks" index="29" instance=ExtResource("3_kbh77")]
+position = Vector2(36, 228)
+
+[node name="SinkingBlock32" parent="SinkingBlocks" index="30" instance=ExtResource("3_kbh77")]
+position = Vector2(36, 204)
+
+[node name="SinkingBlock33" parent="SinkingBlocks" index="31" instance=ExtResource("3_kbh77")]
+position = Vector2(36, 180)
+
+[node name="SinkingBlock34" parent="SinkingBlocks" index="32" instance=ExtResource("3_kbh77")]
+position = Vector2(36, 156)
+
+[node name="SinkingBlock35" parent="SinkingBlocks" index="33" instance=ExtResource("3_kbh77")]
+position = Vector2(36, 132)
+
+[node name="SinkingBlock36" parent="SinkingBlocks" index="34" instance=ExtResource("3_kbh77")]
+position = Vector2(36, 108)
+
+[node name="SinkingBlock37" parent="SinkingBlocks" index="35" instance=ExtResource("3_kbh77")]
+position = Vector2(36, 84)
+
+[node name="SinkingBlock38" parent="SinkingBlocks" index="36" instance=ExtResource("3_kbh77")]
+position = Vector2(36, 60)
+
+[node name="MovingBlockPath" type="Path2D" parent="." index="4"]
+visible = false
+position = Vector2(37, 36)
+curve = SubResource("Curve2D_jewhx")
+script = ExtResource("4_fm8kt")
+
+[node name="MovingBlockFollow0" type="PathFollow2D" parent="MovingBlockPath" index="0"]
+position = Vector2(-1, 0)
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow0" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow1" type="PathFollow2D" parent="MovingBlockPath" index="1"]
+position = Vector2(22.9689, 0)
+progress = 24.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow1" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow2" type="PathFollow2D" parent="MovingBlockPath" index="2"]
+position = Vector2(94.997, 0)
+progress = 96.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow2" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow3" type="PathFollow2D" parent="MovingBlockPath" index="3"]
+position = Vector2(118.999, 0)
+progress = 120.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow3" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow4" type="PathFollow2D" parent="MovingBlockPath" index="4"]
+position = Vector2(191.003, 0)
+progress = 192.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow4" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow5" type="PathFollow2D" parent="MovingBlockPath" index="5"]
+position = Vector2(215.003, 0)
+progress = 216.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow5" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow6" type="PathFollow2D" parent="MovingBlockPath" index="6"]
+position = Vector2(287, 0)
+progress = 288.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow6" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow7" type="PathFollow2D" parent="MovingBlockPath" index="7"]
+position = Vector2(287, 23.9903)
+progress = 312.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow7" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow8" type="PathFollow2D" parent="MovingBlockPath" index="8"]
+position = Vector2(287, 96)
+progress = 384.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow8" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow9" type="PathFollow2D" parent="MovingBlockPath" index="9"]
+position = Vector2(287, 120.006)
+progress = 408.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow9" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow10" type="PathFollow2D" parent="MovingBlockPath" index="10"]
+position = Vector2(287, 192)
+progress = 480.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow10" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow11" type="PathFollow2D" parent="MovingBlockPath" index="11"]
+position = Vector2(263.032, 192)
+progress = 504.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow11" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow12" type="PathFollow2D" parent="MovingBlockPath" index="12"]
+position = Vector2(191.003, 192)
+progress = 576.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow12" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow13" type="PathFollow2D" parent="MovingBlockPath" index="13"]
+position = Vector2(167, 192)
+progress = 600.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow13" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow14" type="PathFollow2D" parent="MovingBlockPath" index="14"]
+position = Vector2(94.9973, 192)
+progress = 672.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow14" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow15" type="PathFollow2D" parent="MovingBlockPath" index="15"]
+position = Vector2(70.9952, 192)
+progress = 696.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow15" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow16" type="PathFollow2D" parent="MovingBlockPath" index="16"]
+position = Vector2(-0.214891, 191.169)
+progress = 768.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow16" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow17" type="PathFollow2D" parent="MovingBlockPath" index="17"]
+position = Vector2(0, 167.019)
+progress = 792.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow17" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow18" type="PathFollow2D" parent="MovingBlockPath" index="18"]
+position = Vector2(0, 94.9997)
+progress = 864.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow18" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="MovingBlockFollow19" type="PathFollow2D" parent="MovingBlockPath" index="19"]
+position = Vector2(0, 70.994)
+progress = 888.0
+rotates = false
+
+[node name="MovingBlock" parent="MovingBlockPath/MovingBlockFollow19" index="0" instance=ExtResource("4_bngpv")]
+
+[node name="BlockSpawnSFX" type="AudioStreamPlayer" parent="." index="5"]
+stream = ExtResource("6_mko0m")
+
+[node name="WhiteKnight" parent="." index="6" instance=ExtResource("6_js0vo")]
+position = Vector2(180, 84)
+attack_type = 6
+state = 6
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D" to="WhiteKnight" method="_on_area_2d_body_entered"]
+[connection signal="phase_changed" from="WhiteKnight" to="." method="_on_white_knight_phase_changed"]

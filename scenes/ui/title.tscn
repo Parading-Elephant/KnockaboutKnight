@@ -1,0 +1,66 @@
+[gd_scene load_steps=6 format=3 uid="uid://dcjhxv3cndkg1"]
+
+[ext_resource type="Script" uid="uid://bmvqtyq0tuqtp" path="res://title.gd" id="1_s4j8y"]
+[ext_resource type="TileSet" uid="uid://bb0onjhy3u8s6" path="res://tileset_final.tres" id="2_ffp7q"]
+[ext_resource type="Texture2D" uid="uid://cr5461h6q3ixs" path="res://graphics/player/idle_up24.png" id="3_y73bt"]
+[ext_resource type="Texture2D" uid="uid://bpciy7bxxmx7m" path="res://graphics/player/idle_down_opaque.png" id="4_qfcki"]
+[ext_resource type="Texture2D" uid="uid://yin56hwqxkle" path="res://graphics/ui/hit_point_narrow.png" id="5_ws2p3"]
+
+[node name="Title" type="Node2D"]
+position = Vector2(60, 3)
+script = ExtResource("1_s4j8y")
+
+[node name="Background" type="TileMap" parent="."]
+tile_set = ExtResource("2_ffp7q")
+format = 2
+layer_0/tile_data = PackedInt32Array(0, 458753, 0, 1, 458753, 0, 2, 458753, 0, 3, 458753, 0, 4, 458753, 0, 5, 458753, 0, 6, 458753, 0, 7, 458753, 0, 8, 458753, 0, 9, 458753, 0, 10, 458753, 0, 11, 458753, 0, 12, 458753, 0, 13, 458753, 0, 14, 458753, 0, 65550, 458753, 0, 65549, 458753, 0, 65548, 458753, 0, 65547, 458753, 0, 65546, 458753, 0, 65545, 262145, 0, 65544, 458753, 0, 65543, 262145, 0, 65542, 458753, 0, 65541, 262145, 0, 65540, 458753, 0, 65539, 458753, 0, 65538, 458753, 0, 65537, 458753, 0, 65536, 458753, 0, 131072, 458753, 0, 131073, 458753, 0, 131074, 458753, 0, 131075, 458753, 0, 131076, 458753, 0, 131077, 262145, 0, 131078, 262145, 0, 131079, 262145, 0, 131080, 262145, 0, 131081, 262145, 0, 131082, 458753, 0, 131083, 458753, 0, 131084, 458753, 0, 131085, 458753, 0, 131086, 458753, 0, 196622, 458753, 0, 196621, 458753, 0, 196620, 458753, 0, 196619, 458753, 0, 196618, 458753, 0, 196617, 262145, 0, 196616, 262145, 0, 196615, 262145, 0, 196614, 262145, 0, 196613, 262145, 0, 196612, 458753, 0, 196611, 458753, 0, 196610, 458753, 0, 196609, 458753, 0, 196608, 458753, 0, 262144, 65537, 0, 262145, 65537, 0, 262146, 65537, 0, 262147, 65537, 0, 262148, 65537, 0, 262149, 65537, 0, 262150, 65537, 0, 262151, 65537, 0, 262152, 65537, 0, 262153, 65537, 0, 262154, 65537, 0, 262155, 65537, 0, 262156, 65537, 0, 262157, 65537, 0, 262158, 65537, 0, 327694, 1, 0, 327693, 1, 0, 327692, 1, 0, 327691, 1, 0, 327690, 1, 0, 327689, 1, 0, 327688, 1, 0, 327687, 1, 0, 327686, 1, 0, 327685, 1, 0, 327684, 1, 0, 327683, 1, 0, 327682, 1, 0, 327681, 1, 0, 327680, 1, 0, 393216, 458753, 0, 393217, 458753, 0, 393218, 458753, 0, 393219, 458753, 0, 393220, 458753, 0, 393221, 458753, 0, 393222, 458753, 0, 393223, 458753, 0, 393224, 458753, 0, 393225, 458753, 0, 393226, 458753, 0, 393227, 458753, 0, 393228, 458753, 0, 393229, 458753, 0, 393230, 458753, 0, 458766, 458753, 0, 458765, 458753, 0, 458764, 458753, 0, 458763, 458753, 0, 458762, 458753, 0, 458761, 458753, 0, 458760, 458753, 0, 458759, 458753, 0, 458758, 458753, 0, 458757, 458753, 0, 458756, 458753, 0, 458755, 458753, 0, 458754, 458753, 0, 458753, 458753, 0, 458752, 458753, 0, 524288, 458753, 0, 589824, 458753, 0, 589825, 458753, 0, 589826, 458753, 0, 524291, 458753, 0, 524292, 458753, 0, 524293, 458753, 0, 524294, 458753, 0, 524295, 458753, 0, 524296, 458753, 0, 524297, 458753, 0, 524298, 458753, 0, 524299, 458753, 0, 524300, 458753, 0, 524301, 458753, 0, 524302, 458753, 0, 589838, 458753, 0, 655374, 458753, 0, 655373, 458753, 0, 655372, 458753, 0, 655371, 458753, 0, 655370, 458753, 0, 655369, 458753, 0, 655368, 458753, 0, 655367, 458753, 0, 655366, 458753, 0, 655365, 458753, 0, 655364, 458753, 0, 655363, 458753, 0, 655362, 458753, 0, 655361, 458753, 0, 655360, 458753, 0, 524289, 458753, 0, 524290, 458753, 0, 589827, 458753, 0, 589828, 458753, 0, 589829, 458753, 0, 589830, 458753, 0, 589831, 458753, 0, 589832, 458753, 0, 589833, 458753, 0, 589834, 458753, 0, 589835, 458753, 0, 589836, 458753, 0, 589837, 458753, 0)
+
+[node name="V" type="VBoxContainer" parent="Background"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 145.0
+offset_top = 172.0
+offset_right = 214.0
+offset_bottom = 224.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/separation = 7
+
+[node name="ContRow" type="HBoxContainer" parent="Background/V"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="ContButton" type="TextureButton" parent="Background/V/ContRow"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../../NGRow/NGButton")
+texture_normal = ExtResource("3_y73bt")
+texture_focused = ExtResource("4_qfcki")
+
+[node name="NGRow" type="HBoxContainer" parent="Background/V"]
+layout_mode = 2
+theme_override_constants/separation = 1
+
+[node name="NGButton" type="TextureButton" parent="Background/V/NGRow"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../../ContRow/ContButton")
+texture_normal = ExtResource("3_y73bt")
+texture_focused = ExtResource("4_qfcki")
+
+[node name="TextureRect" type="TextureRect" parent="Background/V/NGRow"]
+layout_mode = 2
+texture = ExtResource("5_ws2p3")
+expand_mode = 3
+
+[node name="TextureRect5" type="TextureRect" parent="Background/V/NGRow"]
+layout_mode = 2
+texture = ExtResource("5_ws2p3")
+expand_mode = 3
+
+[connection signal="pressed" from="Background/V/ContRow/ContButton" to="." method="_on_cont_button_pressed"]
+[connection signal="pressed" from="Background/V/NGRow/NGButton" to="." method="_on_ng_button_pressed"]

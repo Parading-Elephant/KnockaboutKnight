@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://q64lexvkg2mr"]
+
+[ext_resource type="Script" uid="uid://cpf2vmqprfm1u" path="res://scenes/projectiles/laser.gd" id="1_hbgak"]
+[ext_resource type="Texture2D" uid="uid://da7ndx54r6t7j" path="res://graphics/laser_tail.png" id="2_4trx8"]
+[ext_resource type="Texture2D" uid="uid://qmr15v6i7a08" path="res://graphics/laser_body.png" id="2_n7a3h"]
+[ext_resource type="Texture2D" uid="uid://cvqsfwthw737i" path="res://graphics/laser_head.png" id="3_7gc0u"]
+[ext_resource type="AudioStream" uid="uid://c6k87hy1lpt43" path="res://sound/8bit-SFX-Library/Shoot/laser-6.wav" id="5_do6qq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oji4s"]
+size = Vector2(10, 14)
+
+[node name="Laser" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_hbgak")
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(-5, 0)
+shape = SubResource("RectangleShape2D_oji4s")
+
+[node name="LaserBody" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(-1, 0)
+scale = Vector2(0.042, 1)
+texture = ExtResource("2_n7a3h")
+region_enabled = true
+region_rect = Rect2(0, 0, 24, 24)
+region_filter_clip_enabled = true
+
+[node name="LaserHead" type="Sprite2D" parent="."]
+position = Vector2(-4.5, 0)
+texture = ExtResource("3_7gc0u")
+
+[node name="LaserTail" type="Sprite2D" parent="."]
+texture_repeat = 2
+texture = ExtResource("2_4trx8")
+
+[node name="SFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_do6qq")
+volume_db = -2.737

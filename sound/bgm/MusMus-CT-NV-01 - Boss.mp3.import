@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bukrnb1x4k00v"
+path="res://.godot/imported/MusMus-CT-NV-01 - Boss.mp3-71e4631df356c7b8b2bd027363ae0a24.mp3str"
+
+[deps]
+
+source_file="res://sound/bgm/MusMus-CT-NV-01 - Boss.mp3"
+dest_files=["res://.godot/imported/MusMus-CT-NV-01 - Boss.mp3-71e4631df356c7b8b2bd027363ae0a24.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

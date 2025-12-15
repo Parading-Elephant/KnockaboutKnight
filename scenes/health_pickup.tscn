@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://7m2sqk1g58k8"]
+
+[ext_resource type="PackedScene" uid="uid://ciibpty84sjh6" path="res://scenes/pickup.tscn" id="1_muu8r"]
+[ext_resource type="Texture2D" uid="uid://dfkimwn1ye3y6" path="res://graphics/pickups/health_pickup.png" id="2_qj05b"]
+[ext_resource type="AudioStream" uid="uid://c87ihgtjknmkh" path="res://sound/8bit-SFX-Library/Collect/collect-7.wav" id="3_g7txy"]
+
+[node name="HealthPickup" instance=ExtResource("1_muu8r")]
+
+[node name="Sprite" parent="." index="0"]
+texture = ExtResource("2_qj05b")
+
+[node name="SFX" parent="." index="2"]
+stream = ExtResource("3_g7txy")

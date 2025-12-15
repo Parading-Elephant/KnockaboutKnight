@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://3l3bkaehfe5t"
+path="res://.godot/imported/MusMus-CT-NV-21 - Field.mp3-4a1cd67d9bf0b5dfd77f460ed1715337.mp3str"
+
+[deps]
+
+source_file="res://sound/bgm/MusMus-CT-NV-21 - Field.mp3"
+dest_files=["res://.godot/imported/MusMus-CT-NV-21 - Field.mp3-4a1cd67d9bf0b5dfd77f460ed1715337.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

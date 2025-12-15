@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3 uid="uid://be3ifp1hlu0ii"]
+
+[ext_resource type="Texture2D" uid="uid://cv2kkqqk0xbgr" path="res://graphics/gfx/enemy_death.png" id="1_4r7b0"]
+[ext_resource type="Script" path="res://EnemyDeathAnimation.gd" id="2_iblf0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_avd4i"]
+atlas = ExtResource("1_4r7b0")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6204b"]
+atlas = ExtResource("1_4r7b0")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y3yqx"]
+atlas = ExtResource("1_4r7b0")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfi2r"]
+atlas = ExtResource("1_4r7b0")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bxk88"]
+atlas = ExtResource("1_4r7b0")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2vqj"]
+atlas = ExtResource("1_4r7b0")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n2vkq"]
+atlas = ExtResource("1_4r7b0")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a4dj5"]
+atlas = ExtResource("1_4r7b0")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2w60f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_avd4i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6204b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y3yqx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfi2r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bxk88")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2vqj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n2vkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a4dj5")
+}],
+"loop": false,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="EnemyDeathAnimation" type="AnimatedSprite2D"]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_2w60f")
+frame = 7
+frame_progress = 1.0
+script = ExtResource("2_iblf0")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

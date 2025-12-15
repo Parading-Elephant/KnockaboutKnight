@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dl2jk25p4pubq"]
+
+[ext_resource type="Script" path="res://scenes/projectiles/bullet.gd" id="1_aupht"]
+[ext_resource type="Texture2D" uid="uid://b28a7maaypwbw" path="res://graphics/bullet_new.png" id="2_mcxcg"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t8oat"]
+radius = 6.0
+height = 12.0
+
+[node name="Bullet" type="CharacterBody2D"]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_aupht")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_mcxcg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_t8oat")

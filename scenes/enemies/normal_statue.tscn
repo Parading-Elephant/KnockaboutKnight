@@ -1,0 +1,57 @@
+[gd_scene load_steps=8 format=3 uid="uid://cyaaa2fcsbe7"]
+
+[ext_resource type="PackedScene" uid="uid://ctrkwit5k4lrp" path="res://scenes/enemies/enemy.tscn" id="1_mca12"]
+[ext_resource type="Texture2D" uid="uid://b6e1x4ydw51sj" path="res://graphics/enemies/normal_statue/base.png" id="2_4lscf"]
+[ext_resource type="Script" path="res://scenes/enemies/InternalWall.gd" id="4_ylldw"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kqqld"]
+atlas = ExtResource("2_4lscf")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uloyj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kqqld")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_om2tn"]
+size = Vector2(23.9, 23.9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mpr7e"]
+size = Vector2(22, 22)
+
+[node name="NormalStatue" instance=ExtResource("1_mca12")]
+collision_layer = 4
+speed = 0.0
+movement_type = 1
+state = 7
+animated_wallstun = false
+
+[node name="Sprite" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_uloyj")
+
+[node name="Collision" parent="." index="1"]
+position = Vector2(0.05, 0.05)
+shape = SubResource("RectangleShape2D_om2tn")
+
+[node name="CollisionShape2D" parent="Deathbox" index="0"]
+position = Vector2(0, 0)
+
+[node name="AttackCooldownTimer" parent="." index="5"]
+wait_time = 1.6
+
+[node name="AttackWindupTimer" parent="." index="6"]
+wait_time = 0.45
+
+[node name="InternalWall" type="StaticBody2D" parent="." index="11"]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("4_ylldw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InternalWall" index="0"]
+shape = SubResource("RectangleShape2D_mpr7e")

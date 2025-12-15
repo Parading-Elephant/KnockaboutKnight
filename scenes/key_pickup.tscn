@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjnxgxuplivck"]
+
+[ext_resource type="PackedScene" uid="uid://ciibpty84sjh6" path="res://scenes/pickup.tscn" id="1_kgl4a"]
+[ext_resource type="Texture2D" uid="uid://ciheg8co6288p" path="res://graphics/pickups/key_pickup.png" id="2_u6lwt"]
+[ext_resource type="AudioStream" uid="uid://dynj5m0obqgp7" path="res://sound/8bit-SFX-Library/Collect/collect-5.wav" id="3_6ycwp"]
+
+[node name="Key" instance=ExtResource("1_kgl4a")]
+type = 2
+
+[node name="Sprite" parent="." index="0"]
+texture = ExtResource("2_u6lwt")
+
+[node name="SFX" parent="." index="2"]
+stream = ExtResource("3_6ycwp")

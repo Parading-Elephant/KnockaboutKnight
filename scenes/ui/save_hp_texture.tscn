@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://ccx2l44i3ghap"]
+
+[ext_resource type="Texture2D" uid="uid://yin56hwqxkle" path="res://graphics/ui/hit_point_narrow.png" id="1_cd28o"]
+
+[node name="SaveHpTexture" type="TextureRect"]
+texture = ExtResource("1_cd28o")
+expand_mode = 3

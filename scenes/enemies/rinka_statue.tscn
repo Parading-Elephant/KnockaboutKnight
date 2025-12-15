@@ -1,0 +1,84 @@
+[gd_scene load_steps=11 format=3 uid="uid://buvdrg1d6r0nw"]
+
+[ext_resource type="PackedScene" uid="uid://ctrkwit5k4lrp" path="res://scenes/enemies/enemy.tscn" id="1_ibu34"]
+[ext_resource type="Texture2D" uid="uid://4n7r564a6rf" path="res://graphics/enemies/rinka_statue/base.png" id="2_dwm1a"]
+[ext_resource type="Texture2D" uid="uid://cnjxdayiyhxg6" path="res://graphics/enemies/rinka_statue/attack.png" id="2_kvi71"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aktid"]
+atlas = ExtResource("2_kvi71")
+region = Rect2(0, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_frhcq"]
+atlas = ExtResource("2_kvi71")
+region = Rect2(30, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3qr6n"]
+atlas = ExtResource("2_kvi71")
+region = Rect2(60, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kn7d"]
+atlas = ExtResource("2_kvi71")
+region = Rect2(90, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5p071"]
+atlas = ExtResource("2_kvi71")
+region = Rect2(120, 0, 30, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kamra"]
+atlas = ExtResource("2_dwm1a")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p7ycs"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aktid")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_frhcq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3qr6n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kn7d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5p071")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kamra")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 5.0
+}]
+
+[node name="RinkaStatue" instance=ExtResource("1_ibu34")]
+speed = 0.0
+movement_type = 1
+attack_type = 1
+state = 7
+animated_wallstun = false
+
+[node name="Sprite" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_p7ycs")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="Collision" parent="." index="1"]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" parent="Deathbox" index="0"]
+position = Vector2(0, 0)
+
+[node name="AttackCooldownTimer" parent="." index="5"]
+wait_time = 1.6
+
+[node name="AttackWindupTimer" parent="." index="6"]
+wait_time = 0.45

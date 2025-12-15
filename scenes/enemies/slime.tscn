@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://bu7sd3yv20fsn"]
+
+[ext_resource type="PackedScene" uid="uid://ctrkwit5k4lrp" path="res://scenes/enemies/enemy.tscn" id="1_65uky"]
+[ext_resource type="Texture2D" uid="uid://o8ihwgaf2oxw" path="res://graphics/enemies/slime/idle_down.png" id="2_lug63"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ietks"]
+atlas = ExtResource("2_lug63")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8iln"]
+atlas = ExtResource("2_lug63")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1wh1j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ietks")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8iln")
+}],
+"loop": true,
+"name": &"idle_down",
+"speed": 2.5
+}]
+
+[node name="Slime" instance=ExtResource("1_65uky")]
+directional_animations = false
+
+[node name="Sprite" parent="." index="0"]
+sprite_frames = SubResource("SpriteFrames_1wh1j")
+animation = &"idle_down"
+frame_progress = 0.224085
+
+[node name="Collision" parent="." index="1"]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" parent="Deathbox" index="0"]
+position = Vector2(0, 0)

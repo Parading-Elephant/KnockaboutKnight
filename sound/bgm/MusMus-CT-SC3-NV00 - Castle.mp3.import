@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dueanxt5xahve"
+path="res://.godot/imported/MusMus-CT-SC3-NV00 - Castle.mp3-75de3c6bdb25705bc5edb1c227a1bc2c.mp3str"
+
+[deps]
+
+source_file="res://sound/bgm/MusMus-CT-SC3-NV00 - Castle.mp3"
+dest_files=["res://.godot/imported/MusMus-CT-SC3-NV00 - Castle.mp3-75de3c6bdb25705bc5edb1c227a1bc2c.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

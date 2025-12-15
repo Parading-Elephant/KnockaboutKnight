@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3 uid="uid://yquxoyh6cfy8"]
+
+[ext_resource type="PackedScene" uid="uid://ctrkwit5k4lrp" path="res://scenes/enemies/enemy.tscn" id="1_vwqcj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0h3o4"]
+size = Vector2(24, 24)
+
+[node name="WhiteKnight" instance=ExtResource("1_vwqcj")]
+position = Vector2(0, 0)
+attack_type = 7
+
+[node name="Sprite" parent="." index="0"]
+animation = &"charge_down"
+frame_progress = 0.0
+
+[node name="Collision" parent="." index="1"]
+position = Vector2(0, 0)
+
+[node name="CollisionShape2D" parent="Deathbox" index="0"]
+position = Vector2(0, 0)
+
+[node name="ChargeTimeout" type="Timer" parent="." index="12"]
+wait_time = 0.4
+one_shot = true
+
+[node name="LavaDetectBox" type="Area2D" parent="." index="13"]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LavaDetectBox" index="0"]
+shape = SubResource("RectangleShape2D_0h3o4")
+
+[connection signal="timeout" from="ChargeTimeout" to="." method="_on_charge_timeout_timeout"]
+[connection signal="body_entered" from="LavaDetectBox" to="." method="_on_lava_detect_box_body_entered"]

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cgpbtggl20axc"]
+
+[ext_resource type="TileSet" uid="uid://bb0onjhy3u8s6" path="res://tileset_final.tres" id="1_mvfak"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource("1_mvfak")
+format = 2
+layer_0/tile_data = PackedInt32Array(0, 65537, 0, 1, 65537, 0, 2, 65537, 0, 3, 65537, 0, 4, 65537, 0, 5, 65537, 0, 6, 65537, 0, 7, 65537, 0, 8, 65537, 0, 65544, 65537, 0, 65545, 65537, 0, 9, 65537, 0, 10, 65537, 0, 11, 65537, 0, 12, 65537, 0, 13, 65537, 0, 14, 65537, 0, 15, 65537, 0, 16, 65537, 0)

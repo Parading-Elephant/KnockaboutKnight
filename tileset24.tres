@@ -1,0 +1,43 @@
+[gd_resource type="TileSet" load_steps=7 format=3 uid="uid://cb1vn8d5kurdx"]
+
+[ext_resource type="Texture2D" uid="uid://dtew3anxoxjsj" path="res://graphics/tiles/grass24.png" id="1_3cen4"]
+[ext_resource type="Texture2D" uid="uid://c840h26lch2i1" path="res://graphics/tiles/rock24.png" id="2_wiyks"]
+[ext_resource type="Texture2D" uid="uid://qf8u7oejnir4" path="res://graphics/tiles/pit24.png" id="3_2etvr"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uvyye"]
+texture = ExtResource("1_3cen4")
+texture_region_size = Vector2i(24, 24)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_1/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y18eq"]
+texture = ExtResource("2_wiyks")
+texture_region_size = Vector2i(24, 24)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_1/angular_velocity = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_26qhw"]
+texture = ExtResource("3_2etvr")
+texture_region_size = Vector2i(24, 24)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_1/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_1/angular_velocity = 0.0
+0:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[resource]
+tile_size = Vector2i(24, 24)
+physics_layer_0/collision_layer = 1
+physics_layer_1/collision_layer = 32
+physics_layer_1/collision_mask = 32
+sources/0 = SubResource("TileSetAtlasSource_uvyye")
+sources/1 = SubResource("TileSetAtlasSource_y18eq")
+sources/2 = SubResource("TileSetAtlasSource_26qhw")

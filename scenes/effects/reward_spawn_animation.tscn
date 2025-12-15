@@ -1,0 +1,75 @@
+[gd_scene load_steps=12 format=3 uid="uid://drn1mnn506464"]
+
+[ext_resource type="Texture2D" uid="uid://cv2kkqqk0xbgr" path="res://graphics/gfx/enemy_death.png" id="1_bao12"]
+[ext_resource type="Script" path="res://scenes/effects/reward_spawn_animation.gd" id="2_cdlrn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rfsvw"]
+atlas = ExtResource("1_bao12")
+region = Rect2(168, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_76lxf"]
+atlas = ExtResource("1_bao12")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gex2g"]
+atlas = ExtResource("1_bao12")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sb485"]
+atlas = ExtResource("1_bao12")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ewanv"]
+atlas = ExtResource("1_bao12")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sfqub"]
+atlas = ExtResource("1_bao12")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ktg1t"]
+atlas = ExtResource("1_bao12")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xabgp"]
+atlas = ExtResource("1_bao12")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qu1oq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rfsvw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_76lxf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gex2g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sb485")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ewanv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sfqub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ktg1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xabgp")
+}],
+"loop": false,
+"name": &"default",
+"speed": 24.0
+}]
+
+[node name="RewardSpawnAnimation" type="AnimatedSprite2D"]
+sprite_frames = SubResource("SpriteFrames_qu1oq")
+frame_progress = 0.656785
+script = ExtResource("2_cdlrn")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]
